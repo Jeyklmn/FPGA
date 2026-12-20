@@ -1,0 +1,11 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/FPGA_SP2_V1.3B/fpga-3.2/archive-original/baud_rate_gen.v,1797424894,verilog,,C:/FPGA_SP2_V1.3B/fpga-3.2/archive-original/receiver.v,,baud_rate_gen,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/FPGA_SP2_V1.3B/fpga-3.2/archive-original/receiver.v,1797424894,verilog,,C:/FPGA_SP2_V1.3B/fpga-3.2/archive-original/transmitter.v,,receiver,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/FPGA_SP2_V1.3B/fpga-3.2/archive-original/transmitter.v,1797424894,verilog,,C:/FPGA_SP2_V1.3B/fpga-3.2/archive-original/uart.v,,transmitter,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/FPGA_SP2_V1.3B/fpga-3.2/archive-original/uart.v,1797424894,verilog,,C:/FPGA_SP2_V1.3B/fpga-3.2/rtl/uart_echo.v,,uart,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/FPGA_SP2_V1.3B/fpga-3.2/rtl/uart_echo.v,1797424894,verilog,,,,uart_echo,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/FPGA_SP2_V1.3B/fpga-3.2/sim/uart_echo_tb.sv,1797424894,systemVerilog,,,,uart_echo_tb,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/FPGA_SP2_V1.3B/fpga-3.2/uart_echo_sp2/uart_echo_sp2.sim/sim_1/behav/xsim/glbl.v,1771624335,verilog,,,,glbl,,uvm,,,,,,

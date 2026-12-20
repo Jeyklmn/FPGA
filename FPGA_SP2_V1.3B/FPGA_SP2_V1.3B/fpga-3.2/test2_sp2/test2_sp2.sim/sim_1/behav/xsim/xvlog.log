@@ -1,0 +1,16 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA_SP2_V1.3B/fpga-3.2/archive-original/baud_rate_gen.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module baud_rate_gen
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA_SP2_V1.3B/fpga-3.1/rtl/led_blink.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module led_blink
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA_SP2_V1.3B/fpga-3.2/archive-original/receiver.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module receiver
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA_SP2_V1.3B/fpga-3.2/archive-original/transmitter.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module transmitter
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA_SP2_V1.3B/fpga-3.2/archive-original/uart.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module uart
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/FPGA_SP2_V1.3B/fpga-3.2/rtl/test2.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/FPGA_SP2_V1.3B/fpga-3.2/sim/test2_tb.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module test2_tb
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA_SP2_V1.3B/fpga-3.2/test2_sp2/test2_sp2.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl

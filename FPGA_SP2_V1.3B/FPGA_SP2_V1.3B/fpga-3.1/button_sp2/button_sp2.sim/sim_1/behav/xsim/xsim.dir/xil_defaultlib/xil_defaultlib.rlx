@@ -1,0 +1,7 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/FPGA_SP2_V1.3B/fpga-3.1/button_sp2/button_sp2.sim/sim_1/behav/xsim/glbl.v,1771624335,verilog,,,,glbl,,uvm,,,,,,
+C:/FPGA_SP2_V1.3B/fpga-3.1/rtl/button_leds.v,1797424894,verilog,,,,button_leds,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/FPGA_SP2_V1.3B/fpga-3.1/sim/button_leds_tb.sv,1797424894,systemVerilog,,,,button_leds_tb,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,

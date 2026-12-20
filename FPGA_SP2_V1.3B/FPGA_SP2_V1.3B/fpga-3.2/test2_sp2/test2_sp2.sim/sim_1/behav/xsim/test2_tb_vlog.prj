@@ -1,0 +1,17 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  --include "../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef" \
+"../../../../../archive-original/baud_rate_gen.v" \
+"../../../../../../fpga-3.1/rtl/led_blink.v" \
+"../../../../../archive-original/receiver.v" \
+"../../../../../archive-original/transmitter.v" \
+"../../../../../archive-original/uart.v" \
+
+sv xil_defaultlib  --include "../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef" \
+"../../../../../rtl/test2.sv" \
+"../../../../../sim/test2_tb.sv" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

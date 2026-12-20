@@ -1,0 +1,16 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  --include "../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef" \
+"../../../../../archive-original/baud_rate_gen.v" \
+"../../../../../archive-original/receiver.v" \
+"../../../../../archive-original/transmitter.v" \
+"../../../../../archive-original/uart.v" \
+"../../../../../rtl/uart_send_one.v" \
+
+sv xil_defaultlib  --include "../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef" \
+"../../../../../sim/uart_send_one_tb.sv" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

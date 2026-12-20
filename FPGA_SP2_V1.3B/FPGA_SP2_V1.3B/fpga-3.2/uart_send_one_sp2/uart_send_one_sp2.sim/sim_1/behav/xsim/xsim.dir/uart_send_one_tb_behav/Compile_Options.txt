@@ -1,0 +1,1 @@
+--incr --debug "typical" --relax --mt "2" -L "xil_defaultlib" -L "uvm" -L "unisims_ver" -L "unimacro_ver" -L "secureip" --snapshot "uart_send_one_tb_behav" "xil_defaultlib.uart_send_one_tb" "xil_defaultlib.glbl" -log "elaborate.log" --timescale "1ns/1ps" --override_timeunit --override_timeprecision 

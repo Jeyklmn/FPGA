@@ -1,0 +1,6 @@
+3.1 blink  PASS: led_blink_tb
+3.1 button  PASS: button_leds_tb
+3.2 original UART  SUCCESS: all bytes verified
+3.2 test2  PASS: test2_tb (three LED transitions and three ASCII 0x40 frames)
+3.2 periodic 1  PASS: uart_send_one_tb (three ASCII 0x31 frames)
+3.2 echo  PASS: uart_echo_tb (0x31, 0xA6, busy TX, no duplicate)

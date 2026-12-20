@@ -1,0 +1,7 @@
+set_property SRC_FILE_INFO {cfile:C:/Users/User/Downloads/FPGA1Group/FPGA1Group.srcs/constrs_1/new/ogr.xdc rfile:../../../FPGA1Group.srcs/constrs_1/new/ogr.xdc id:1} [current_design]
+set_property src_info {type:XDC file:1 line:2 export:INPUT save:INPUT read:READ} [current_design]
+set_property PACKAGE_PIN M19 [get_ports clk50]
+set_property src_info {type:XDC file:1 line:6 export:INPUT save:INPUT read:READ} [current_design]
+set_property PACKAGE_PIN P20 [get_ports led1]
+set_property src_info {type:XDC file:1 line:7 export:INPUT save:INPUT read:READ} [current_design]
+set_property PACKAGE_PIN P21 [get_ports led2]
