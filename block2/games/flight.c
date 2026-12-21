@@ -58,7 +58,7 @@ int main(void)
             for (uint8_t i=0;i<2;i++)
                 if (gate[i]==SHIP && score<65535) ++score;
             draw();
-            boost=frame(100 - (score<30 ? score : 30))&_BV(2);
+            boost=frame(175 - (score<30 ? score : 30))&_BV(2);
         }
         draw();
         PRINT("CRASH!  5 Restart\033[K");

@@ -26,8 +26,24 @@ ISR(TIMER0_COMPA_vect)
 
 static void put(char c)
 {
-    while (!(UCSR0A & _BV(UDRE0))) {}
-    UDR0=c;
+    // 38400 8N1. Timer1 отсчитывает 417 тактов на бит.
+    // PD1 никогда не выдаёт активную единицу даже при смене режима.
+    uint16_t bits = ((uint16_t)(uint8_t)c << 1) | 0x200;
+    ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
+        uint16_t deadline = TCNT1;
+        for (uint8_t i=0; i<10; ++i) {
+            if (bits & 1) {
+                DDRD &= ~_BV(PD1);
+                PORTD |= _BV(PD1);  // вход с подтяжкой
+            } else {
+                PORTD &= ~_BV(PD1);
+                DDRD |= _BV(PD1);   // выход LOW
+            }
+            bits >>= 1;
+            deadline += 417;
+            while ((int16_t)(TCNT1 - deadline) < 0) {}
+        }
+    }
 }
 static void print_flash(PGM_P s)
 {
@@ -41,11 +57,12 @@ static void init_board(void)
     leds_init();
     DDRD &= ~KEYS;
     PORTD |= KEYS;
-    // До подачи питания отсоединить BTN1 от D1 (TX)!
-    UCSR0A=_BV(U2X0);
-    UBRR0=16; // 115200 при 16 МГц
-    UCSR0C=_BV(UCSZ01)|_BV(UCSZ00);
-    UCSR0B=_BV(TXEN0);
+    DDRD &= ~_BV(PD1);
+    UCSR0B=0;
+    PORTD |= _BV(PD1);
+    TCCR1A=0;
+    TCCR1B=_BV(CS10);
+    _delay_ms(2);
     TCCR0A=_BV(WGM01);
     OCR0A=249;
     TIMSK0=_BV(OCIE0A);
