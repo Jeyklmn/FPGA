@@ -1,0 +1,3 @@
+Time resolution is 1 ps
+PASS: uart_echo_tb (0x31, 0xA6, busy TX, no duplicate)
+$finish called at time : 525941949 ps : File "C:/FPGA_SP2_V1.3B/fpga-3.2/sim/uart_echo_tb.sv" Line 79

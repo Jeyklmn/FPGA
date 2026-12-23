@@ -1,0 +1,14 @@
+#-----------------------------------------------------------
+# Vivado v2019.1 (64-bit)
+# SW Build 2552052 on Fri May 24 14:49:42 MDT 2019
+# IP Build 2548770 on Fri May 24 18:01:18 MDT 2019
+# Start of session at: Thu Dec 17 13:41:09 2026
+# Process ID: 5176
+# Current directory: C:/Users/User/Downloads/FPGA_SP2_V1.3B/fpga-3.2/uart_send_one_sp2
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent20192 C:\Users\User\Downloads\FPGA_SP2_V1.3B\fpga-3.2\uart_send_one_sp2\uart_send_one_sp2.xpr
+# Log file: C:/Users/User/Downloads/FPGA_SP2_V1.3B/fpga-3.2/uart_send_one_sp2/vivado.log
+# Journal file: C:/Users/User/Downloads/FPGA_SP2_V1.3B/fpga-3.2/uart_send_one_sp2\vivado.jou
+#-----------------------------------------------------------
+start_gui
+open_project C:/Users/User/Downloads/FPGA_SP2_V1.3B/fpga-3.2/uart_send_one_sp2/uart_send_one_sp2.xpr
+update_compile_order -fileset sources_1

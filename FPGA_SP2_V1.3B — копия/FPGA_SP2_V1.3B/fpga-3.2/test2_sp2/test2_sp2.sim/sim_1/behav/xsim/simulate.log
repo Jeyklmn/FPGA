@@ -1,0 +1,8 @@
+Time resolution is 1 ps
+PASS: test2_tb (three LED transitions and three ASCII 0x40 frames)
+$finish called at time : 386975282 ps : File "C:/FPGA_SP2_V1.3B/fpga-3.2/sim/test2_tb.sv" Line 48
+Fatal: Timed out waiting for LED transitions or UART frames
+Time: 1 ms  Iteration: 0  Process: /test2_tb/Initial51_16  Scope: test2_tb  File: C:/FPGA_SP2_V1.3B/fpga-3.2/sim/test2_tb.sv Line: 53
+$finish called at time : 1 ms
+PASS: test2_tb (three LED transitions and three ASCII 0x40 frames)
+$finish called at time : 386975282 ps : File "C:/FPGA_SP2_V1.3B/fpga-3.2/sim/test2_tb.sv" Line 48

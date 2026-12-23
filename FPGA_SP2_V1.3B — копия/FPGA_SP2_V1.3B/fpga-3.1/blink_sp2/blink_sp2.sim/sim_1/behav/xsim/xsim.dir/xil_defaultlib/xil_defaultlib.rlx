@@ -1,0 +1,7 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/FPGA_SP2_V1.3B/fpga-3.1/blink_sp2/blink_sp2.sim/sim_1/behav/xsim/glbl.v,1771624335,verilog,,,,glbl,,uvm,,,,,,
+C:/FPGA_SP2_V1.3B/fpga-3.1/rtl/led_blink.v,1797424894,verilog,,,,led_blink,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/FPGA_SP2_V1.3B/fpga-3.1/sim/led_blink_tb.sv,1797424894,systemVerilog,,,,led_blink_tb,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,

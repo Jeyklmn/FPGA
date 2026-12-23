@@ -1,0 +1,42 @@
+UART ПО USB-C JTAG UART
+
+Открой Windows PowerShell или PowerShell в Windows Terminal.
+Перед вставкой замени COM5 на номер канала C на этом ПК. Вставляй
+только блок с командами. Другой терминал, открывший этот порт, закрой.
+
+test2.bit или uart_send_one.bit — чтение в течение трёх секунд
+
+$port = [System.IO.Ports.SerialPort]::new('COM5', 115200, 'None', 8, 'One')
+$port.Handshake = 'None'
+try {
+    $port.Open()
+    Start-Sleep -Seconds 3
+    $port.ReadExisting()
+} finally {
+    $port.Dispose()
+}
+
+Ожидается @@@@@@ для test2.bit или 111 для uart_send_one.bit.
+Количество символов может немного меняться.
+
+uart_echo.bit — ввод двух символов с клавиатуры
+
+$port = [System.IO.Ports.SerialPort]::new('COM5', 115200, 'None', 8, 'One')
+$port.Handshake = 'None'
+$port.ReadTimeout = 1500
+try {
+    $port.Open()
+    $port.DiscardInBuffer()
+    Write-Host 'Press 1, then A. Do not press Enter.'
+    foreach ($attempt in 1..2) {
+        $key = [Console]::ReadKey($true).KeyChar
+        $port.Write([string]$key)
+        $received = $port.ReadByte()
+        'RX: {0} (0x{1:X2})' -f ([char]$received), $received
+    }
+} finally {
+    $port.Dispose()
+}
+
+Нажми 1, дождись RX: 1 (0x31), затем нажми заглавную латинскую A.
+Ожидается RX: A (0x41). Ввод с клавиатуры локально скрыт.

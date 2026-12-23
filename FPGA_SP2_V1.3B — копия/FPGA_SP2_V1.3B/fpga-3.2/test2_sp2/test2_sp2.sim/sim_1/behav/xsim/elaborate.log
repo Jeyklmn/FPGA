@@ -1,0 +1,20 @@
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot test2_tb_behav xil_defaultlib.test2_tb xil_defaultlib.glbl -log elaborate.log --timescale 1ns/1ps --override_timeunit --override_timeprecision 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.led_blink(HALF_PERIOD_CYCLES=500...
+Compiling module xil_defaultlib.baud_rate_gen_default
+Compiling module xil_defaultlib.transmitter
+Compiling module xil_defaultlib.receiver
+Compiling module xil_defaultlib.uart
+Compiling module xil_defaultlib.test2(HALF_PERIOD_CYCLES=5000)
+Compiling module xil_defaultlib.test2_tb
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot test2_tb_behav
