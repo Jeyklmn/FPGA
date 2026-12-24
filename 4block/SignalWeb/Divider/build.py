@@ -21,11 +21,11 @@ for name in 'init def inet_chksum ip mem memp netif pbuf stats sys tcp tcp_in tc
     files.append(src/'core'/(name+'.c'))
 def arm(tool,*args):
     subprocess.run(['arm-none-eabi-'+tool,*map(str,args)],check=True)
-elf=out/'SignalWeb.elf'
+elf=out/'Divider.elf'
 arm('gcc','-mcpu=cortex-m4','-mthumb','-mfloat-abi=soft','-std=gnu11','-Os','-Wall',
     '-ffunction-sections','-fdata-sections','-ffreestanding','-nostartfiles','-nostdlib',
     '-I.','-Ibuild','-I'+str(src/'include'),*files,'-Tflash.ld','-Wl,--gc-sections',
     '-Wl,--start-group','-lc','-lgcc','-Wl,--end-group','-o',elf)
 arm('size',elf)
-arm('objcopy','-O','ihex',elf,'SignalWeb.hex')
-print(Path('SignalWeb.hex').resolve())
+arm('objcopy','-O','ihex',elf,'Divider.hex')
+print(Path('Divider.hex').resolve())
