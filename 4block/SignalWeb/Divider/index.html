@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Сигналы · STM32</title>
+<title>Делитель · STM32</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;padding:4vw 5vw;max-width:1180px;background:#0c141f;color:#f2f6fd;font:16px system-ui}
 header,section,form,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -13,10 +13,10 @@ b{display:block;font:600 clamp(17px,3vw,30px) monospace;margin-top:8px}
 canvas{width:100%;background:#101d2c;border-radius:10px}p{color:#a7bad1}#warn{color:#ffc57f}
 </style>
 <header><span>STM32F407　 /　 ETHERNET</span><span id="state">Подключение…</span></header>
-<h1>Сумматор и делитель</h1>
+<h1>Делитель сигналов</h1>
 <form>
 <label>Источник<select id="src"><option value="1">Тестовые сигналы</option><option value="0">АЦП · PA3 и PC2</option></select></label>
-<label>Операция<select id="mode"><option>A + B</option><option>A / B</option><option>A / K</option><option>(A + B) / K</option><option>Частота A / K</option></select></label>
+<label>Операция<select id="mode"><option value="1">A / B</option><option value="2">A / K</option><option value="4">Частота A / K</option></select></label>
 <label style="flex:0 0 95px">K<input id="factor" type="number" value="2" min="2" max="32" required></label>
 <button>Применить</button></form>
 <p id="active"></p><section>
@@ -30,11 +30,11 @@ canvas{width:100%;background:#101d2c;border-radius:10px}p{color:#a7bad1}#warn{co
 const $=s=>document.querySelector(s), mode=$('#mode'), src=$('#src'), k=$('#factor'),
 ctx=$('canvas').getContext('2d'),colors=['#64edcd','#ffbf69','#a59bff'];
 let pending='',first=true;
-$('form').onsubmit=e=>{e.preventDefault();pending='/set/'+mode.selectedIndex+src.value+k.value.padStart(2,'0')};
+$('form').onsubmit=e=>{e.preventDefault();pending='/set/'+mode.value+src.value+String(Number(k.value)).padStart(2,'0')};
 function draw(d){
  const m=d[0]>>8&15,t=d[0]>>12,n=d[0]&255;
- if(first){mode.selectedIndex=m;src.value=t;k.value=n;first=false}
- $('#active').textContent=(t?'Тест':'АЦП')+'   ·   '+mode.options[m].text+(m>=2?'   ·   K = '+n:'');
+ if(first){mode.value=m;src.value=t;k.value=n;first=false}
+ $('#active').textContent=(t?'Тест':'АЦП')+'   ·   '+mode.querySelector('[value="'+m+'"]').text+(m>=2?'   ·   K = '+n:'');
  $('#warn').textContent=[d[1]&1?'Ограничение выхода до 3 В.':'',d[1]&2?'B близок к нулю. Выход сброшен.':''].join(' ');
  ctx.clearRect(0,0,1000,340);ctx.font='16px monospace';
  ctx.strokeStyle='#293e54';ctx.fillStyle='#9eb0c8';ctx.lineWidth=1;

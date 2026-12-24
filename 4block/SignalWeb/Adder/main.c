@@ -13,7 +13,7 @@
 #define TIM 0x40000000u
 #define PB 0x40020400u
 #define PC 0x40020800u
-static volatile u32 config=0x2010; // K=2, internal test, sum
+static volatile u32 config=0x10; // internal test
 static volatile u16 history[512][3];
 static volatile u32 cursor, flags;
 static void wait_ms(u32 n){u32 t=ms;while(ms-t<n){}}
@@ -43,9 +43,9 @@ static void signals(void){
     R(TIM+12)=1; IRQ(28); R(TIM)=1; // 84 MHz / 8400 = 10 kHz
 }
 void TIM2_IRQHandler(void){
-    static u32 phase, edges, high, square;
+    static u32 phase;
     R(TIM+16)=0;
-    u32 cfg=config,k=cfg>>12, mode=cfg&15;
+    u32 cfg=config;
     u32 a=R(ADC+0x4c)&4095,b=R(ADC+0x14c)&4095;
     R(ADC+8)|=BIT(30);
     if(cfg&16){
@@ -54,18 +54,7 @@ void TIM2_IRQHandler(void){
         b=phase%50<25?800:1600;
     }
     u32 status=0,y;
-    if(mode==4){
-        if(a<1800)high=0;
-        if(!high && a>2300){
-            high=1;
-            if(++edges>=k)edges=0;
-            square=edges<(k+1)/2;
-        }
-        y=square?3600:400;
-    }else{
-        edges=high=square=0;
-        y=calculate(a,b,mode,k,&status);
-    }
+    y=add_samples(a,b,&status);
     R(DAC+8)=y;
     flags|=status;
     u32 i=cursor;
@@ -208,17 +197,11 @@ static err_t serve(void *arg,struct tcp_pcb *c,struct pbuf *p,err_t err){
         body=page;len=sizeof(page);
     }else{
         int valid=!strncmp(s,"GET /live HTTP/",15);
-        if(!strncmp(s,"GET /set/",9) && r->used>=19 && !strncmp(s+13," HTTP/",6)
-           && s[9]>='0' && s[9]<='4' && (s[10]=='0'||s[10]=='1')
-           && s[11]>='0' && s[11]<='9' && s[12]>='0' && s[12]<='9'){
-            u32 k=(s[11]-48)*10+s[12]-48;
-            if(k>=2 && k<=32){
-                config=(k<<12)|((s[10]-48)<<4)|(s[9]-48);valid=1;
-            }
-        }
+        if(!strncmp(s,"GET /set/1 HTTP/",16)){config=16;valid=1;}
+        if(!strncmp(s,"GET /set/0 HTTP/",16)){config=0;valid=1;}
         if(valid){
             header="HTTP/1.0 200 OK\r\nContent-Type: application/octet-stream\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n";
-            snapshot[0]=config>>12 | ((config&31)<<8);
+            snapshot[0]=config<<8;
             __asm volatile("cpsid i":::"memory");
             snapshot[1]=flags;flags=0;
             __asm volatile("cpsie i":::"memory");

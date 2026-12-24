@@ -1,0 +1,63 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сумматор · STM32</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw 5vw;max-width:1180px;background:#0c141f;color:#f2f6fd;font:16px system-ui}
+header,section,form,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer{justify-content:space-between;color:#9eb0c8;font-size:14px}
+h1{font-size:clamp(28px,5vw,46px);margin:24px 0}label{flex:1;color:#b9c9de;font-size:14px}
+select,input,button{display:block;width:100%;margin-top:7px;padding:12px;color:inherit;background:#182637;border:1px solid #354c65;border-radius:8px;font-size:16px}
+button{color:#052927;background:#64edcd;cursor:pointer;font-weight:650;width:auto}form{align-items:end}
+section{margin:28px 0 12px}article{flex:1;background:#152130;border-radius:10px;padding:15px;font-size:14px}
+b{display:block;font:600 clamp(17px,3vw,30px) monospace;margin-top:8px}
+canvas{width:100%;background:#101d2c;border-radius:10px}p{color:#a7bad1}#warn{color:#ffc57f}
+</style>
+<header><span>STM32F407　 /　 ETHERNET</span><span id="state">Подключение…</span></header>
+<h1>Сумматор сигналов</h1>
+<form>
+<label>Источник<select id="src"><option value="1">Тестовые сигналы</option><option value="0">АЦП · PA3 и PC2</option></select></label>
+<button>Применить</button></form>
+<p id="active"></p><section>
+<article>Вход A<b>—</b></article><article>Вход B<b>—</b></article><article>Выход PA4<b>—</b></article>
+</section>
+<canvas width="1000" height="340"></canvas>
+<footer><span>0 мс</span><span>10 000 отсчётов/с</span><span>25,5 мс</span></footer>
+<p id="warn"></p>
+<p>Показаны расчётные напряжения по последнему отсчёту. Выход равен A + B с ограничением по верхней границе ЦАП.</p>
+<script>
+const $=s=>document.querySelector(s), src=$('#src'),
+ctx=$('canvas').getContext('2d'),colors=['#64edcd','#ffbf69','#a59bff'];
+let pending='',first=true;
+$('form').onsubmit=e=>{e.preventDefault();pending='/set/'+src.value};
+function draw(d){
+ const t=d[0]>>12;
+ if(first){src.value=t;first=false}
+ $('#active').textContent=(t?'Тест':'АЦП')+' · A + B';
+ $('#warn').textContent=d[1]&1?'Сумма превышает диапазон ЦАП. Выход ограничен до 3 В.':'';
+ ctx.clearRect(0,0,1000,340);ctx.font='16px monospace';
+ ctx.strokeStyle='#293e54';ctx.fillStyle='#9eb0c8';ctx.lineWidth=1;
+ for(let i=0;i<=6;i++){
+  ctx.fillText((3-i/2).toFixed(1),10,26+i*50);
+  ctx.beginPath();ctx.moveTo(52,20+i*50);ctx.lineTo(980,20+i*50);ctx.stroke()
+ }
+ for(let i=0;i<=10;i++){ctx.beginPath();ctx.moveTo(52+i*92.8,20);ctx.lineTo(52+i*92.8,320);ctx.stroke()}
+ document.querySelectorAll('b').forEach((el,j)=>{
+  el.style.color=ctx.strokeStyle=colors[j];el.textContent=(d[767+j]*3/4095).toFixed(3)+' В';
+  ctx.beginPath();ctx.lineWidth=2.6;
+  for(let i=0;i<256;i++)ctx.lineTo(52+928*i/255,320-300*d[2+3*i+j]/4095);
+  ctx.stroke()
+ })
+}
+async function poll(){
+ const url=pending||'/live';
+ try{
+  const res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(3000)});
+  const d=new Uint16Array(await res.arrayBuffer());
+  if(!res.ok||d.length!==770)throw Error();
+  if(pending===url)pending='';
+  draw(d);$('#state').textContent='● На связи'
+ }catch{$('#state').textContent='Нет связи · повторяю'}
+ setTimeout(poll,500)
+}
+poll()
+</script></html>
